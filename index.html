@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Grande Amor!</title>
+
+  <!-- SEO básico -->
+  <meta name="description" content="Nosso cantinho especial. Uma surpresa de Miguel para Vitória.">
+  <meta name="author" content="Miguel">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#050106',
+              darker: '#020003',
+              wine: '#240212',
+              neonRose: '#ff2d7d',
+              roseGlow: 'rgba(255, 45, 125, 0.15)',
+              gold: '#ffbc42'
+            }
+          },
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Conexão com os arquivos de estilo separados -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Script principal carregado após o carregamento da página -->
+  <script src="script.js" defer></script>
+</head>
+
+<body class="bg-brand-dark selection:bg-brand-neonRose selection:text-white">
+
+  <!-- 1. LOADING SCREEN -->
+  <div id="loading-screen"
+    class="fixed inset-0 bg-[#020003] z-[99999] flex flex-col items-center justify-center transition-all duration-1000">
+    <div class="flex flex-col items-center space-y-6 px-6 text-center animate-pulse-soft">
+      <!-- Pulsing heart SVG -->
+      <svg class="w-20 h-20 text-brand-neonRose filter drop-shadow-[0_0_15px_#ff2d7d]" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.5">
+        <path
+          d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+      </svg>
+      <h2 class="font-serif text-3xl md:text-4xl text-white tracking-wide">oi, meu amor! ❤️</h2>
+      <div class="h-[2px] w-24 bg-gradient-to-r from-transparent via-brand-neonRose to-transparent"></div>
+      <p class="text-xs uppercase tracking-[0.3em] text-zinc-500 font-medium">Preparando nosso cantinho...</p>
+    </div>
+  </div>
+
+  <!-- 2. CURSOR PERSONALIZADO -->
+  <div id="cursor-dot" class="custom-cursor-dot"></div>
+  <div id="cursor-circle" class="custom-cursor-circle"></div>
+
+  <!-- 3. CANVAS DE PARTÍCULAS (Chuvas de corações) -->
+  <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- 4. SCROLL PROGRESS BAR -->
+  <div id="scroll-progress"
+    class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-neonRose via-red-500 to-brand-gold z-50 transition-all duration-100 shadow-[0_0_10px_#ff2d7d]"
+    style="width: 0%"></div>
+
+  <!-- 5. CONTEÚDO PRINCIPAL -->
+  <div class="radial-bg relative z-10 w-full min-h-screen flex flex-col items-center">
+
+    <!-- HERO SECTION -->
+    <section
+      class="relative w-full min-h-screen flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+      <div
+        class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] md:w-[600px] h-[350px] md:h-[600px] rounded-full bg-brand-neonRose opacity-[0.07] blur-[120px] pointer-events-none animate-pulse-soft">
+      </div>
+
+      <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center space-y-8">
+        <div
+          class="flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full backdrop-blur-md shadow-inner">
+          <span class="w-1.5 h-1.5 bg-brand-neonRose rounded-full animate-ping"></span>
+          <p class="text-xs tracking-widest text-zinc-300 font-medium uppercase">Nosso cantinho especial</p>
+        </div>
+
+        <h1
+          class="font-serif text-6xl md:text-9xl tracking-wide font-extrabold bg-gradient-to-r from-white via-pink-100 to-rose-200 bg-clip-text text-transparent filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+          Ana julia! <span class="text-brand-neonRose filter drop-shadow-[0_0_15px_#ff2d7d]">❤</span>
+        </h1>
+
+        <p
+          class="font-serif text-xl md:text-3xl text-zinc-200 max-w-3xl leading-relaxed italic px-4 font-light animate-fade-in">
+          "Cada momentinho do seu lado virou minha parte favorita da vida."
+        </p>
+
+        <p class="text-zinc-400 text-xs md:text-sm max-w-lg leading-relaxed tracking-wider font-light">
+          Fiz esse site pra gente guardar nossas memórias. É pra você nunca esquecer o quanto a gente é incrível juntos!
+        </p>
+
+        <div class="pt-8">
+          <button id="hero-cta-btn"
+            class="interactive relative group overflow-hidden bg-gradient-to-r from-brand-neonRose to-red-500 text-white font-medium tracking-wider text-sm md:text-base px-8 py-4 rounded-full transition-all duration-300 shadow-[0_0_15px_rgba(255,45,125,0.3)] neon-button-glow hover:scale-105 active:scale-95 flex items-center space-x-3">
+            <span>Abrir nossa história</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14m-7-7 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="scroll-indicator-btn"
+        class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-2 cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+        <span class="text-[10px] uppercase tracking-[0.3em] font-medium text-zinc-500">Rolar</span>
+        <div class="w-5 h-8 border-2 border-zinc-700 rounded-full flex justify-center p-1">
+          <div class="w-1.5 h-1.5 bg-brand-neonRose rounded-full animate-bounce"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO NOSSA HISTÓRIA (Timeline) -->
+    <section id="nossa-historia" class="w-full max-w-5xl px-4 py-24 md:py-32">
+
+      <!-- Cabeçalho -->
+      <div class="flex flex-col items-center text-center mb-16 px-4">
+        <span
+          class="text-brand-neonRose uppercase tracking-[0.25em] text-xs font-semibold px-3 py-1 rounded-full bg-brand-neonRose/10 border border-brand-neonRose/20 mb-4 inline-block">
+          Nossa história até aqui
+        </span>
+        <h2 class="font-serif text-3xl md:text-5xl text-white tracking-wide mb-4 font-bold">
+          Olha só quanta coisa linda a gente já viveu!
+        </h2>
+        <div class="h-[1px] w-20 bg-gradient-to-r from-transparent via-brand-neonRose to-transparent mb-4"></div>
+        <p class="text-zinc-400 text-sm md:text-base max-w-lg leading-relaxed font-light">
+          Cada segundinho com você é um presente pra mim.
+        </p>
+      </div>
+
+      <div class="relative w-full">
+        <!-- Linha do Tempo Central -->
+        <div
+          class="absolute left-1/2 -translate-x-1/2 top-4 bottom-4 w-[2px] bg-gradient-to-b from-brand-neonRose via-purple-600 to-transparent opacity-35">
+        </div>
+
+        <div class="space-y-16">
+
+          <!-- Evento 1 - Onde tudo começou -->
+          <div class="flex flex-col md:flex-row items-center w-full md:flex-row-reverse">
+            <div class="w-full md:w-5/12 px-2 md:px-6">
+              <div
+                class="glass-card rounded-2xl p-6 md:p-8 hover:-translate-y-1 relative group cursor-pointer timeline-card"
+                data-title="Onde tudo começou" data-desc="Nossa primeira saída juntos na sorveteria 🍦">
+                <div
+                  class="absolute inset-0 rounded-2xl bg-gradient-to-br from-brand-neonRose/0 to-brand-neonRose/5 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+                <span class="text-[10px] text-brand-neonRose uppercase tracking-[0.2em] font-semibold mb-2 block">O
+                  início de tudo</span>
+                <h3 class="text-xl md:text-2xl font-serif text-white font-semibold mb-3 tracking-wide">Quando tudo
+                  começou</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4 font-light">
+                  Era só um "boa tarde" bobo que mudou minha vida todinha. Quem diria que aquela gracinha ia me trazer
+                  pra pessoa
+                  mais perfeita do mundo?
+                </p>
+                <div class="rounded-xl overflow-hidden border border-white/10">
+                  <img src="primeira.jpg" alt="Nossa primeira saída na sorveteria"
+                    class="w-full h-48 object-cover hover:scale-105 transition-transform duration-500">
+                </div>
+                <p class="text-[10px] text-zinc-500 italic mt-2 text-center">Meu batismo</p>
+              </div>
+            </div>
+            <div
+              class="relative z-20 my-4 md:my-0 flex items-center justify-center w-12 h-12 rounded-full border-2 border-brand-neonRose/40 bg-zinc-950 text-brand-neonRose shadow-[0_0_15px_rgba(255,45,125,0.2)]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+              </svg>
+            </div>
+            <div class="hidden md:block w-5/12"></div>
+          </div>
+
+          <!-- Evento 2 - O reencontro -->
+          <div class="flex flex-col md:flex-row items-center w-full">
+            <div class="w-full md:w-5/12 px-2 md:px-6">
+              <div
+                class="glass-card rounded-2xl p-6 md:p-8 hover:-translate-y-1 relative group cursor-pointer timeline-card"
+                data-title="Quando a saudade venceu"
+                data-desc="O dia que a gente se viu de novo e soube que era pra ser 💕">
+                <div
+                  class="absolute inset-0 rounded-2xl bg-gradient-to-br from-brand-neonRose/0 to-brand-neonRose/5 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+                <span class="text-[10px] text-brand-neonRose uppercase tracking-[0.2em] font-semibold mb-2 block">Meu
+                  aniversário!</span>
+                <h3 class="text-xl md:text-2xl font-serif text-white font-semibold mb-3 tracking-wide">O primeiro Eu Te
+                  Amo!</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4 font-light">
+                  Primeira vez que saímos juntos oficialmente, mal eu sabia que era a mulher da minha vida
+                </p>
+                <div class="rounded-xl overflow-hidden border border-white/10">
+                  <img src="teAmo.JPG" alt="Nosso reencontro"
+                    class="w-full h-48 object-cover hover:scale-105 transition-transform duration-500">
+                </div>
+                <p class="text-[10px] text-zinc-500 italic mt-2 text-center">Logo depois do nosso primeiro culto juntos
+                  💕</p>
+              </div>
+            </div>
+            <div
+              class="relative z-20 my-4 md:my-0 flex items-center justify-center w-12 h-12 rounded-full border-2 border-brand-neonRose/40 bg-zinc-950 text-brand-neonRose shadow-[0_0_15px_rgba(255,45,125,0.2)]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+            </div>
+            <div class="hidden md:block w-5/12"></div>
+          </div>
+
+          <!-- Evento 3 - As risadas -->
+          <div class="flex flex-col md:flex-row items-center w-full md:flex-row-reverse">
+            <div class="w-full md:w-5/12 px-2 md:px-6">
+              <div class="glass-card rounded-2xl p-6 md:p-8 hover:-translate-y-1 relative group">
+                <div
+                  class="absolute inset-0 rounded-2xl bg-gradient-to-br from-brand-neonRose/0 to-brand-neonRose/5 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+                <span
+                  class="text-[10px] text-brand-neonRose uppercase tracking-[0.2em] font-semibold mb-2 block">Melhores
+                  Momentos</span>
+                <h3 class="text-xl md:text-2xl font-serif text-white font-semibold mb-3 tracking-wide">Os choros</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4 font-light">
+                  Seus choros diáros que fazem seu corpo ficar sem água e me fazem até riri as vezes
+                </p>
+                <div class="rounded-xl overflow-hidden border border-white/10">
+                  <video controls playsinline class="interactive w-full h-48 object-cover rounded-xl">
+                    <source src="choro.MOV" type="video/quicktime">
+                    <source src="choro.MOV" type="video/mp4">
+                    Seu navegador não suporta vídeos.
+                  </video>
+                </div>
+                <p class="text-[10px] text-zinc-500 italic mt-2 text-center">Seu chorinho do Resgate 😄</p>
+              </div>
+            </div>
+            <div
+              class="relative z-20 my-4 md:my-0 flex items-center justify-center w-12 h-12 rounded-full border-2 border-brand-neonRose/40 bg-zinc-950 text-brand-neonRose shadow-[0_0_15px_rgba(255,45,125,0.2)]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" />
+              </svg>
+            </div>
+            <div class="hidden md:block w-5/12"></div>
+          </div>
+
+          <!-- Evento 4 - Nossas Zueiras -->
+          <div class="flex flex-col md:flex-row items-center w-full">
+            <div class="w-full md:w-5/12 px-2 md:px-6">
+              <div class="glass-card rounded-2xl p-6 md:p-8 hover:-translate-y-1 relative group">
+                <div
+                  class="absolute inset-0 rounded-2xl bg-gradient-to-br from-brand-neonRose/0 to-brand-neonRose/5 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+                <span class="text-[10px] text-brand-neonRose uppercase tracking-[0.2em] font-semibold mb-2 block">Nossas
+                  Zueiras</span>
+                <h3 class="text-xl md:text-2xl font-serif text-white font-semibold mb-3 tracking-wide">A gente junto é
+                  resenha</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4 font-light">
+                  Quando a gente tá junto, não tem tempo ruim. É risada que não para e aquela energia boa que só nós
+                  dois temos. Você é minha parceira de todas as loucuras!
+                </p>
+                <div class="rounded-xl overflow-hidden border border-white/10">
+                  <video src="felicidade.mp4" controls playsinline
+                    class="interactive w-full h-48 object-cover rounded-xl">
+                    Seu navegador não suporta vídeos.
+                  </video>
+                </div>
+                <p class="text-[10px] text-zinc-500 italic mt-2 text-center">Zueira e amor 😂❤️</p>
+              </div>
+            </div>
+            <div
+              class="relative z-20 my-4 md:my-0 flex items-center justify-center w-12 h-12 rounded-full border-2 border-brand-neonRose/40 bg-zinc-950 text-brand-neonRose shadow-[0_0_15px_rgba(255,45,125,0.2)]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" />
+              </svg>
+            </div>
+            <div class="hidden md:block w-5/12"></div>
+          </div>
+
+          <!-- Evento 5 - Futuro -->
+          <div class="flex flex-col md:flex-row items-center w-full md:flex-row-reverse">
+            <div class="w-full md:w-5/12 px-2 md:px-6">
+              <div
+                class="glass-card rounded-2xl p-6 md:p-8 hover:-translate-y-1 relative group cursor-pointer timeline-card"
+                data-title="Nosso Futuro" data-desc="Um dia esse sonho vai virar realidade… eu e você pra sempre 💍✨">
+                <div
+                  class="absolute inset-0 rounded-2xl bg-gradient-to-br from-brand-neonRose/0 to-brand-neonRose/5 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+                <span class="text-[10px] text-brand-neonRose uppercase tracking-[0.2em] font-semibold mb-2 block">O
+                  Futuro</span>
+                <h3 class="text-xl md:text-2xl font-serif text-white font-semibold mb-3 tracking-wide">O que vem por aí
+                </h3>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4 font-light">
+                  Nosso cantinho, nossas viagens e a certeza de que quero acordar com o seu abraço e seu cafuné pelo
+                  resto da vida. Te amo daqui até a eternidade!
+                </p>
+                <div class="rounded-xl overflow-hidden border border-white/10">
+                  <img src="pika.jpg  " alt="Nosso futuro juntos"
+                    class="w-full h-48 object-cover hover:scale-105 transition-transform duration-500">
+                </div>
+                <p class="text-[10px] text-zinc-500 italic mt-2 text-center">Eu e você pra sempre </p>
+              </div>
+            </div>
+            <div
+              class="relative z-20 my-4 md:my-0 flex items-center justify-center w-12 h-12 rounded-full border-2 border-brand-neonRose/40 bg-zinc-950 text-brand-neonRose shadow-[0_0_15px_rgba(255,45,125,0.2)]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3v18M3 12h18" />
+              </svg>
+            </div>
+            <div class="hidden md:block w-5/12"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA DE FOTOS -->
+    <section id="galeria"
+      class="w-full max-w-6xl px-4 py-24 md:py-32 bg-black/20 rounded-3xl border border-white/5 backdrop-blur-sm">
+
+      <!-- Cabeçalho -->
+      <div class="flex flex-col items-center text-center mb-16 px-4">
+        <span
+          class="text-brand-neonRose uppercase tracking-[0.25em] text-xs font-semibold px-3 py-1 rounded-full bg-brand-neonRose/10 border border-brand-neonRose/20 mb-4 inline-block">
+          Nossos flashes
+        </span>
+        <h2 class="font-serif text-3xl md:text-5xl text-white tracking-wide mb-4 font-bold">
+          Lembranças que eu mais amo
+        </h2>
+        <div class="h-[1px] w-20 bg-gradient-to-r from-transparent via-brand-neonRose to-transparent mb-4"></div>
+        <p class="text-zinc-400 text-sm md:text-base max-w-lg leading-relaxed font-light">
+          Clica nas fotos pra ver elas maiores!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 px-2 md:px-6">
+
+        <!-- Foto 1 -->
+        <div
+          class="gallery-card tilt-card h-72 interactive flex flex-col justify-between p-6 rounded-2xl glass-card cursor-pointer group relative overflow-hidden"
+          data-title="Meu porto seguro" data-desc="Onde meu abraço favorito se esconde">
+          <img src="casamento.jpg" alt="Meu porto seguro"
+            class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500 z-0">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-neonRose/20 via-transparent to-transparent opacity-40 group-hover:opacity-80 transition-opacity duration-500 pointer-events-none">
+          </div>
+          <div class="flex justify-between items-start relative z-10">
+            <span class="text-xs uppercase tracking-widest text-zinc-300 font-semibold"></span>
+          </div>
+          <div class="relative z-10">
+            <h4
+              class="font-serif text-lg text-white font-medium tracking-wide mb-1 transform group-hover:translate-x-1 transition-transform">
+              Meu porto seguro</h4>
+            <p class="text-zinc-300 text-xs font-light">Onde meu abraço favorito se esconde</p>
+          </div>
+        </div>
+
+        <!-- Foto 2 -->
+        <div
+          class="gallery-card tilt-card h-80 interactive flex flex-col justify-between p-6 rounded-2xl glass-card cursor-pointer group relative overflow-hidden"
+          data-title="Sorriso Lindo" data-desc="Aquele sorriso que clareia tudo!">
+          <img src="sorrisoO.jpg" alt="Sorriso Lindo"
+            class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500 z-0">
+          <div class="relative z-10">
+            <h4
+              class="font-serif text-lg text-white font-medium tracking-wide mb-1 transform group-hover:translate-x-1 transition-transform">
+              Sorriso Lindo</h4>
+            <p class="text-zinc-300 text-xs font-light">Aquele sorriso que clareia tudo!</p>
+          </div>
+        </div>
+
+        <!-- Foto 3 -->
+        <div
+          class="gallery-card tilt-card h-64 interactive flex flex-col justify-between p-6 rounded-2xl glass-card cursor-pointer group relative overflow-hidden"
+          data-title="Nossos rolês" data-desc="Cada aventura com você é inesquecível">
+          <img src="role.jpg" alt="Nossos rolês"
+            class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500 z-0">
+          <div class="relative z-10">
+            <h4
+              class="font-serif text-lg text-white font-medium tracking-wide mb-1 transform group-hover:translate-x-1 transition-transform">
+              Nossos rolês</h4>
+            <p class="text-zinc-300 text-xs font-light">Cada aventura com você é inesquecível</p>
+          </div>
+        </div>
+
+        <!-- Foto 4 -->
+        <div
+          class="gallery-card tilt-card h-80 interactive flex flex-col justify-between p-6 rounded-2xl glass-card cursor-pointer group relative overflow-hidden"
+          data-title="Nossa calmaria" data-desc="O silêncio mais gostoso do mundo">
+          <img src="raiva.jpg" alt="Nossa calmaria"
+            class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500 z-0">
+          <div class="relative z-10">
+            <h4
+              class="font-serif text-lg text-white font-medium tracking-wide mb-1 transform group-hover:translate-x-1 transition-transform">
+              Nossa calmaria</h4>
+            <p class="text-zinc-300 text-xs font-light">A raiva mais gostosa do mundo</p>
+          </div>
+        </div>
+
+        <!-- Foto 5 -->
+        <div
+          class="gallery-card tilt-card h-72 interactive flex flex-col justify-between p-6 rounded-2xl glass-card cursor-pointer group relative overflow-hidden"
+          data-title="Parceria pura" data-desc="A gente se entende só no olhar">
+          <img src="piscina.jpg" alt="Parceria pura"
+            class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500 z-0">
+          <div class="relative z-10">
+            <h4
+              class="font-serif text-lg text-white font-medium tracking-wide mb-1 transform group-hover:translate-x-1 transition-transform">
+              Parceria pura</h4>
+            <p class="text-zinc-300 text-xs font-light">A gente se entende só no olhar</p>
+          </div>
+        </div>
+
+        <!-- Foto 6 -->
+        <div
+          class="gallery-card tilt-card h-64 interactive flex flex-col justify-between p-6 rounded-2xl glass-card cursor-pointer group relative overflow-hidden"
+          data-title="Futuros Policiais" data-desc="Treinando e estudando juntos para conquistarmos a nossa farda 🚔💪">
+          <img src="corrida.jpg" alt="Futuros Policiais"
+            class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500 z-0">
+          <div class="relative z-10">
+            <h4
+              class="font-serif text-lg text-white font-medium tracking-wide mb-1 transform group-hover:translate-x-1 transition-transform">
+              Nosso amor!</h4>
+            <p class="text-zinc-300 text-xs font-light">Meu amor, nossa história é linda e eu sou muito feliz por ter
+              você na minha vida!</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CARTINHAS DE AMOR -->
+    <section id="cartinhas" class="w-full max-w-5xl px-4 py-24 md:py-32">
+      <div class="flex flex-col items-center text-center mb-16 px-4">
+        <span
+          class="text-brand-neonRose uppercase tracking-[0.25em] text-xs font-semibold px-3 py-1 rounded-full bg-brand-neonRose/10 border border-brand-neonRose/20 mb-4 inline-block">Cartinha
+          pra você</span>
+        <h2 class="font-serif text-3xl md:text-5xl text-white tracking-wide mb-4 font-bold">Lê com carinho...</h2>
+        <div class="h-[1px] w-20 bg-gradient-to-r from-transparent via-brand-neonRose to-transparent mb-4"></div>
+        <p class="text-zinc-400 text-sm md:text-base max-w-lg leading-relaxed font-light">Clica no envelope pra ler o
+          que eu sinto por você.</p>
+      </div>
+
+      <div class="flex justify-center px-4">
+        <div class="envelope-wrapper interactive cursor-pointer max-w-md w-full" data-letter="1">
+          <div
+            class="envelope rounded-2xl p-6 md:p-8 flex flex-col justify-between min-h-[300px] shadow-lg group relative overflow-hidden">
+            <div
+              class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-brand-neonRose via-pink-400 to-brand-neonRose">
+            </div>
+            <div
+              class="absolute top-6 right-6 w-10 h-10 rounded-full bg-brand-neonRose/20 border border-brand-neonRose flex items-center justify-center text-brand-neonRose group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </div>
+            <div class="pt-8">
+              <span class="text-[9px] uppercase tracking-widest text-zinc-500 font-bold block mb-1">Para Vitória</span>
+              <h3
+                class="font-serif text-lg text-white font-semibold mb-4 group-hover:text-brand-neonRose transition-colors">
+                Minha cartinha pra você</h3>
+              <p class="text-zinc-400 text-xs leading-relaxed line-clamp-3 italic">"Abre pra ler o que meu coração quer
+                te dizer..."</p>
+            </div>
+            <div
+              class="pt-6 border-t border-white/5 flex justify-between items-center text-xs text-brand-neonRose group-hover:text-white transition-colors">
+              <span class="font-medium">Abrir cartinha</span>
+              <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTADOR DE TEMPO -->
+    <section id="contador" class="w-full max-w-4xl px-4 py-24 md:py-32 text-center">
+      <div class="flex flex-col items-center text-center mb-16 px-4">
+        <span
+          class="text-brand-neonRose uppercase tracking-[0.25em] text-xs font-semibold px-3 py-1 rounded-full bg-brand-neonRose/10 border border-brand-neonRose/20 mb-4 inline-block">Nosso
+          tempo</span>
+        <h2 class="font-serif text-3xl md:text-5xl text-white tracking-wide mb-4 font-bold">O tempo que sou o cara mais
+          feliz do mundo</h2>
+        <div class="h-[1px] w-20 bg-gradient-to-r from-transparent via-brand-neonRose to-transparent mb-4"></div>
+        <p class="text-zinc-400 text-sm md:text-base max-w-lg leading-relaxed font-light">Cada segundo com você vale
+          ouro.</p>
+      </div>
+
+      <div class="glass-card rounded-3xl p-8 md:p-12 max-w-2xl mx-auto neon-border-glow select-none">
+        <p class="text-xs uppercase tracking-[0.25em] text-brand-neonRose font-semibold mb-6">Estamos juntos há:</p>
+        <div class="grid grid-cols-4 gap-3 md:gap-6">
+          <div class="flex flex-col items-center">
+            <span id="counter-days"
+              class="text-3xl md:text-6xl font-extrabold text-white tracking-tight font-serif">00</span>
+            <span class="text-[10px] md:text-xs uppercase tracking-widest text-zinc-500 font-medium mt-2">Dias</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span id="counter-hours"
+              class="text-3xl md:text-6xl font-extrabold text-brand-neonRose tracking-tight font-serif neon-text-glow">00</span>
+            <span class="text-[10px] md:text-xs uppercase tracking-widest text-zinc-500 font-medium mt-2">Horas</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span id="counter-minutes"
+              class="text-3xl md:text-6xl font-extrabold text-white tracking-tight font-serif">00</span>
+            <span class="text-[10px] md:text-xs uppercase tracking-widest text-zinc-500 font-medium mt-2">Minutos</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span id="counter-seconds"
+              class="text-3xl md:text-6xl font-extrabold text-brand-neonRose tracking-tight font-serif neon-text-glow">00</span>
+            <span
+              class="text-[10px] md:text-xs uppercase tracking-widest text-zinc-500 font-medium mt-2">Segundos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO FINAL -->
+    <section
+      class="relative w-full min-h-screen flex flex-col items-center justify-center text-center px-4 overflow-hidden py-24 md:py-0">
+      <div
+        class="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-[300px] md:w-[600px] h-[300px] md:h-[600px] rounded-full bg-brand-neonRose opacity-[0.08] blur-[150px] pointer-events-none animate-pulse-soft">
+      </div>
+      <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center space-y-12">
+        <h2
+          class="font-serif text-4xl md:text-7xl leading-tight text-white tracking-wide font-extrabold max-w-3xl drop-shadow-2xl">
+          "Te escolheria em todas as vidas."</h2>
+        <div class="animate-float-medium flex items-center justify-center pt-4">
+          <div
+            class="w-24 h-24 rounded-full bg-brand-neonRose/10 border border-brand-neonRose/30 flex items-center justify-center text-brand-neonRose shadow-[0_0_35px_rgba(255,45,125,0.4)] animate-pulse">
+            <svg class="w-12 h-12 fill-current" viewBox="0 0 24 24">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+        </div>
+        <div class="h-[1px] w-40 bg-gradient-to-r from-transparent via-brand-neonRose to-transparent"></div>
+        <div class="flex flex-col items-center space-y-2">
+          <span class="text-zinc-500 text-xs uppercase tracking-[0.3em] font-medium">Pra sempre seu</span>
+          <p class="font-serif text-3xl md:text-4xl text-white font-bold tracking-wide italic">Com amor, <span
+              class="text-brand-neonRose filter drop-shadow-[0_0_8px_#ff2d7d]">Samuel!❤️</span></p>
+        </div>
+        <div class="pt-16 text-[10px] text-zinc-600 uppercase tracking-widest">Feito com amor para Ana Julia !&bull;
+          <span id="current-year">2026</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAIS -->
+  <!-- Lightbox Modal (Fotos) -->
+  <div id="lightbox-modal"
+    class="fixed inset-0 z-[1000] hidden items-center justify-center bg-black/90 p-4 backdrop-blur-md transition-opacity">
+    <div class="absolute inset-0 cursor-pointer modal-overlay"></div>
+    <div
+      class="relative glass-card max-w-2xl w-full rounded-2xl overflow-hidden shadow-2xl p-4 md:p-8 flex flex-col items-center">
+      <button id="lightbox-close"
+        class="interactive absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-brand-neonRose border border-white/10 flex items-center justify-center text-white transition-all z-50">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div
+        class="w-full h-[60vh] md:h-96 rounded-xl bg-black border border-white/5 flex items-center justify-center relative overflow-hidden mb-6">
+        <img id="lightbox-img" src="" alt="Foto" class="max-w-full max-h-full object-contain" />
+      </div>
+      <div class="text-center w-full">
+        <h3 id="lightbox-title" class="font-serif text-2xl text-white font-semibold mb-2 tracking-wide">Título</h3>
+        <p id="lightbox-desc" class="text-zinc-400 text-sm leading-relaxed max-w-md mx-auto font-light italic">Descrição
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal da Cartinha -->
+  <div id="letter-modal"
+    class="fixed inset-0 z-[1000] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm transition-opacity">
+    <div class="absolute inset-0 cursor-pointer modal-overlay"></div>
+    <div
+      class="relative glass-card max-w-lg w-full rounded-2xl p-8 md:p-10 shadow-2xl border border-brand-neonRose/30 max-h-[90vh] overflow-y-auto">
+      <button id="letter-close"
+        class="interactive absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-brand-neonRose border border-white/10 flex items-center justify-center text-white transition-all z-50">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="text-center mb-6">
+        <span class="text-[10px] uppercase tracking-widest text-zinc-500 font-semibold mb-1 block">De mim pra
+          você</span>
+        <h3 id="letter-title" class="font-serif text-xl md:text-2xl text-white font-bold tracking-wide">Título</h3>
+      </div>
+      <div
+        class="bg-white/5 border border-white/5 rounded-xl p-6 text-zinc-200 font-serif italic text-sm md:text-base space-y-4 shadow-inner">
+        <p id="letter-body" class="whitespace-pre-line leading-loose tracking-wide">
+          (Aqui você vai colocar seu texto...)
+        </p>
+      </div>
+      <div class="mt-8 pt-4 border-t border-white/5 text-right">
+        <span class="font-serif text-brand-neonRose font-semibold text-lg">Com todo amor, Samuel!❤️</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("current-year").innerText = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
